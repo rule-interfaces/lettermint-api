@@ -166,7 +166,7 @@ let package = Package(
                 .product(name: "Email", package: "email", condition: .when(traits: ["Mail"])),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
-                .product(name: "HTTP Client", package: "http-client"),
+                .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["Mail"])),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
