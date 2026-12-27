@@ -65,19 +65,85 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - watchOS 27
 - visionOS 27
 
+## Interface
+
+### Lettermint
+
+- `Lettermint.API` (typealias)
+- `Lettermint.Path` (struct)
+- `Lettermint.Path.Ping` (struct)
+- `Lettermint.Path.Send` (struct)
+- `Lettermint.Path.Send.Batch` (struct)
+- `Lettermint.Token` (struct)
+- `LettermintContracts` (enum)
+- `LettermintContracts.API` (struct)
+- `LettermintContracts.API.Interface` (protocol)
+- `LettermintContracts.API.Ping` (struct)
+- `LettermintContracts.API.Ping.Interface` (protocol)
+- `LettermintContracts.API.Send` (struct)
+- `LettermintContracts.API.Send.Batch` (struct)
+- `LettermintContracts.API.Send.Batch.Interface` (protocol)
+- `LettermintContracts.API.Send.Batch.Reply` (enum)
+- `LettermintContracts.API.Send.Batch.Reply.Create` (enum)
+- `LettermintContracts.API.Send.Batch.Request` (enum)
+- `LettermintContracts.API.Send.Batch.Request.CreateHeaders` (struct)
+- `LettermintContracts.API.Send.Batch.Request.CreateHeaders.Values` (struct)
+- `LettermintContracts.API.Send.Interface` (protocol)
+- `LettermintContracts.API.Send.Reply` (enum)
+- `LettermintContracts.API.Send.Reply.Create` (enum)
+- `LettermintContracts.API.Send.Request` (enum)
+- `LettermintContracts.API.Send.Request.Create` (struct)
+- `LettermintContracts.API.Send.Request.Create.SandboxResult` (enum)
+- `LettermintContracts.API.Send.Request.Create.Settings` (struct)
+- `LettermintContracts.API.Send.Request.Create.Settings.Tls` (enum)
+- `LettermintContracts.API.Send.Request.CreateHeaders` (struct)
+- `LettermintContracts.API.Send.Request.CreateHeaders.Values` (struct)
+
+### Lettermint_Test_Support
+
+- `LettermintContracts.API.Laws` (enum)
+
+### Lettermint_Types
+
+- `Lettermint` (enum)
+- `Lettermint.Alternatives` (struct)
+- `Lettermint.Alternatives.Buffer` (typealias)
+- `Lettermint.Alternatives.Failure` (typealias)
+- `Lettermint.Alternatives.Input` (typealias)
+- `Lettermint.Failure` (enum)
+- `Lettermint.Failure.Explanation` (struct)
+- `Lettermint.Failure.Refusal` (struct)
+- `Lettermint.Failure.Refusal.Body` (typealias)
+- `Lettermint.Failure.Refusal.Buffer` (typealias)
+- `Lettermint.Failure.Refusal.Failure` (typealias)
+- `Lettermint.Failure.Refusal.Input` (typealias)
+- `Lettermint.Failure.Refusal.Output` (typealias)
+- `Lettermint.MessageAttachmentInput` (struct)
+- `Lettermint.MessageTagInput` (struct)
+- `Lettermint.PendingSendMailResponse` (struct)
+- `Lettermint.PendingSendMailResponse.SandboxResult` (enum)
+- `Lettermint.PendingSendMailResponse.Status` (enum)
+- `Lettermint.ScheduledSendMailResponse` (struct)
+- `Lettermint.ScheduledSendMailResponse.SandboxResult` (enum)
+- `Lettermint.ScheduledSendMailResponse.Status` (enum)
+- `Lettermint.SendBatchMailItem` (struct)
+- `Lettermint.SendBatchMailItem.SandboxResult` (enum)
+- `Lettermint.SendBatchMailItem.Settings` (struct)
+- `Lettermint.SendBatchMailItem.Settings.Tls` (enum)
+
 ## Operations
 
 ### `LettermintContracts.API.Ping`
 
-- `get()`: `GET /`
+- `get()`: `GET /v1/ping`
 
 ### `LettermintContracts.API.Send`
 
-- `create(_:_:)`: `POST /`
+- `create(_:_:)`: `POST /v1/send`
 
 ### `LettermintContracts.API.Send.Batch`
 
-- `create(_:_:)`: `POST /`
+- `create(_:_:)`: `POST /v1/send/batch`
 
 ## Laws
 
