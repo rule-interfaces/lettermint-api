@@ -12,6 +12,8 @@
     import Testing
 
     extension Allocations {
+        // CEILING: The sender builds the API over the HTTP client, which holds closures. Each concrete interface
+        // of the API keeps its operations in a box, so a client of many operations fits a worker thread's stack.
         @Test(.timeLimit(.minutes(1)))
         func `Sender of a text letter`() async throws {
             let letter = try Email(
@@ -37,7 +39,7 @@
                 } catch {}
             }
             Self.record("Mail.Sender.lettermint(_:)", expected: 2) { Benchmark.consume(Mail.Sender.lettermint(api)) }
-            Self.record("Mail.Sender.lettermint(token:client:)", expected: 22) {
+            Self.record("Mail.Sender.lettermint(token:client:)", expected: 27) {
                 Benchmark.consume(Mail.Sender.lettermint(token: "secret", client: network))
             }
             Self.record("Mail.Sender.send(_:)", expected: 9) {
