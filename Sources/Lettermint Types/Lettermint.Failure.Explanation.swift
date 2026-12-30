@@ -3,7 +3,7 @@ public import JSON_Macros
 
 extension Lettermint.Failure {
     @Coded(keys: .snake, nulls: .omitted)
-    @frozen public struct Explanation: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Explanation: JSON.Coded, Hashable {
         public var message: String?
         public var error: JSON?
 

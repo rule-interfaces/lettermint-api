@@ -6,7 +6,7 @@ public import IETF_RFC_9110
 import JSON
 
 extension Lettermint.Failure {
-    @frozen public struct Refusal: Sendable {
+    @frozen public struct Refusal {
         public init() {}
     }
 }
