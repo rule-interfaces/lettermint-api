@@ -5,7 +5,7 @@
 
     extension Lettermint.SendBatchMailItem {
         public init(_ letter: Email) throws(Mail.Undelivered) {
-            let fields = try Lettermint.Letter(letter)
+            let fields = try Mail.Fields(letter)
             self.init(
                 from: fields.from,
                 to: fields.to,
