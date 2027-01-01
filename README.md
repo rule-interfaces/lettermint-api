@@ -105,7 +105,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 - `Lettermint` (enum)
 - `Lettermint.Alternatives` (struct)
-- `Lettermint.Alternatives.Buffer` (typealias)
 - `Lettermint.Alternatives.Failure` (typealias)
 - `Lettermint.Alternatives.Input` (typealias)
 - `Lettermint.Failure` (enum)
