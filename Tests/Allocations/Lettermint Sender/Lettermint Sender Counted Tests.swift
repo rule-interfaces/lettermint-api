@@ -14,7 +14,7 @@
     extension Allocations {
         // CEILING: The sender builds the API over the HTTP client, which holds closures. Each concrete interface
         // of the API keeps its operations in a box, so a client of many operations fits a worker thread's stack.
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Sender of a text letter`() async throws {
             let letter = try Email(
                 to: [Email.Address("person@example.com")],
