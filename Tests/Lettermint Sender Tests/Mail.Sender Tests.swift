@@ -23,14 +23,14 @@
         static func answering(_ code: Int, into seen: Seen) -> HTTP.Client {
             HTTP.Client { request throws(HTTP.Client.Error) in
                 seen.requests.withLock { $0.append(request) }
-                let body = Array(#"{"message_id":"a","status":"pending"}"#.utf8.map(Byte.init(bitPattern:)))
+                let body = [Byte](utf8: #"{"message_id":"a","status":"pending"}"#)
                 return IETF.RFC.`9110`.Message.Response(status: .init(code), headers: [], content: body)
             }
         }
 
         static func replying(_ code: Int, _ json: String) -> HTTP.Client {
             HTTP.Client { _ throws(HTTP.Client.Error) in
-                IETF.RFC.`9110`.Message.Response(status: .init(code), headers: [], content: Array(json.utf8.map(Byte.init(bitPattern:))))
+                IETF.RFC.`9110`.Message.Response(status: .init(code), headers: [], content: [Byte](utf8: json))
             }
         }
 
@@ -78,7 +78,7 @@
             let request = try #require(seen.requests.withLock { $0.first })
             #expect(request.method == .post)
             #expect(request.headers.contains { $0.name.description.lowercased() == "x-lettermint-token" && $0.value.description == "secret" })
-            let body = String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            let body = String(decoding: request.content ?? [], as: UTF8.self)
             #expect(body == #"{"from":"sender@example.com","to":["person@example.com"],"subject":"Code: 1234","text":"Hello."}"#)
         }
 
@@ -95,7 +95,7 @@
             let sender = Mail.Sender.lettermint(
                 Lettermint.API(sending: { _ in
                     let body = #"{"message":"The recipient person@example.com is not a member of your unverified team."}"#
-                    return HTTP.Router.Response(status: .forbidden, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                    return HTTP.Router.Response(status: .forbidden, headers: [], content: [Byte](utf8: body))
                 })
             )
             await #expect(
@@ -109,7 +109,7 @@
         func `a refusal reads Lettermint's message beside its other fields`() async throws {
             let client = HTTP.Client { _ throws(HTTP.Client.Error) in
                 let body = #"{"message":"The to.0 field must be a valid email address.","errors":{"to.0":["invalid"]}}"#
-                return IETF.RFC.`9110`.Message.Response(status: .init(422), headers: [], content: Array(body.utf8.map(Byte.init(bitPattern:))))
+                return IETF.RFC.`9110`.Message.Response(status: .init(422), headers: [], content: [Byte](utf8: body))
             }
             await #expect(throws: Mail.Undelivered.refused(reason: "Lettermint answered 422: The to.0 field must be a valid email address.")) {
                 try await Mail.Sender.lettermint(token: "secret", client: client).send(letter())
@@ -119,7 +119,7 @@
         @Test
         func `a refusal whose body does not read keeps the status code alone`() async throws {
             let client = HTTP.Client { _ throws(HTTP.Client.Error) in
-                IETF.RFC.`9110`.Message.Response(status: .init(422), headers: [], content: Array("<html>".utf8.map(Byte.init(bitPattern:))))
+                IETF.RFC.`9110`.Message.Response(status: .init(422), headers: [], content: [Byte](utf8: "<html>"))
             }
             await #expect(throws: Mail.Undelivered.refused(reason: "Lettermint answered 422")) {
                 try await Mail.Sender.lettermint(token: "secret", client: client).send(letter())
@@ -133,7 +133,7 @@
                 token: "secret",
                 client: HTTP.Client { request throws(HTTP.Client.Error) in
                     seen.requests.withLock { $0.append(request) }
-                    let body = Array(#"[{"message_id":"a","status":"pending"},{"error":"no"}]"#.utf8.map(Byte.init(bitPattern:)))
+                    let body = [Byte](utf8: #"[{"message_id":"a","status":"pending"},{"error":"no"}]"#)
                     return IETF.RFC.`9110`.Message.Response(status: .init(202), headers: [], content: body)
                 }
             )

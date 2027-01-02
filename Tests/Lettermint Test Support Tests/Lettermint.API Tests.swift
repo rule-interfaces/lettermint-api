@@ -25,7 +25,7 @@ extension `Lettermint.API Tests` {
         #expect(request.target.reference == "/v1/send")
         #expect(try Lettermint.API.Laws.reads(.send(.create(.init(), Self.message))))
         #expect(
-            Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            Swift::String(decoding: request.content ?? [], as: UTF8.self)
                 == #"{"from":"sender@example.com","to":["person@example.com"],"subject":"Code: 1234","reply_to":["help@example.com"],"text":"Hello."}"#
         )
     }
@@ -33,12 +33,12 @@ extension `Lettermint.API Tests` {
     @Test
     func `an attachment is printed as its file name and the Base64 text of its content`() throws {
         var message = Self.message
-        message.attachments = [Lettermint.MessageAttachmentInput(filename: "note.txt", content: .init(bytes: "fo".utf8.map(Byte.init(bitPattern:))))]
+        message.attachments = [Lettermint.MessageAttachmentInput(filename: "note.txt", content: .init(bytes: [Byte](utf8: "fo")))]
         let request = try Lettermint.API.router.request(for: .send(.create(.init(), message)))
 
         #expect(try Lettermint.API.Laws.reads(.send(.create(.init(), message))))
         #expect(
-            Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            Swift::String(decoding: request.content ?? [], as: UTF8.self)
                 == #"{"from":"sender@example.com","to":["person@example.com"],"subject":"Code: 1234","reply_to":["help@example.com"],"text":"Hello.","attachments":[{"filename":"note.txt","content":"Zm8="}]}"#
         )
     }
@@ -49,13 +49,13 @@ extension `Lettermint.API Tests` {
             from: "sender@example.com",
             to: ["person@example.com"],
             subject: "Code: 1234",
-            attachments: [Lettermint.MessageAttachmentInput(filename: "note.txt", content: .init(bytes: "fo".utf8.map(Byte.init(bitPattern:))))]
+            attachments: [Lettermint.MessageAttachmentInput(filename: "note.txt", content: .init(bytes: [Byte](utf8: "fo")))]
         )
         let request = try Lettermint.API.router.request(for: .send(.batch(.create(.init(), [item]))))
 
         #expect(request.target.reference == "/v1/send/batch")
         #expect(
-            Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            Swift::String(decoding: request.content ?? [], as: UTF8.self)
                 == #"[{"from":"sender@example.com","to":["person@example.com"],"subject":"Code: 1234","attachments":[{"filename":"note.txt","content":"Zm8="}]}]"#
         )
     }
@@ -129,7 +129,7 @@ extension `Lettermint.API Tests` {
     )
     func `an accepted send outside Sandbox reads as the message it names`(status: String, body: String) async throws {
         let lettermint = Lettermint.API(sending: { _ in
-            HTTP.Router.Response(status: .accepted, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+            HTTP.Router.Response(status: .accepted, headers: [], content: [Byte](utf8: body))
         })
 
         switch try await lettermint.send.create(.init(), Self.message) {
@@ -148,7 +148,7 @@ extension `Lettermint.API Tests` {
     )
     func `each shape of error gives its words as the reason`(body: String) async {
         let lettermint = Lettermint.API(sending: { _ in
-            HTTP.Router.Response(status: .unprocessableContent, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+            HTTP.Router.Response(status: .unprocessableContent, headers: [], content: [Byte](utf8: body))
         })
 
         await #expect(throws: Lettermint.Failure.refused(.unprocessableContent, reason: "no sender")) {
@@ -162,7 +162,7 @@ extension `Lettermint.API Tests` {
         try Lettermint.Failure.refusal.serialize(.refused(.unprocessableContent, reason: "no sender"), into: &response)
 
         #expect(response.status == .unprocessableContent)
-        #expect(Swift::String(decoding: (response.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"message":"no sender"}"#)
+        #expect(Swift::String(decoding: response.content ?? [], as: UTF8.self) == #"{"message":"no sender"}"#)
     }
 
     @Test
